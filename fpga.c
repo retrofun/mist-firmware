@@ -993,20 +993,23 @@ unsigned char fpga_init(const char *name) {
       SPI(rstval);
       DisableOsd();
       SPIN(); SPIN(); SPIN(); SPIN();
-      WaitTimer(100);
-      BootInit();
-      if (!cd32_only()) WaitTimer(500);
-      char rtl_ver[45];
-      siprintf(rtl_ver, "**** MINIMIG-AGA%s v%d.%d.%d for MiST ****", minimig_ver_beta ? " BETA" : "", minimig_ver_major, minimig_ver_minor, minimig_ver_minion);
-      BootPrintEx(rtl_ver);
-      BootPrintEx(" ");
-      BootPrintEx("MINIMIG-AGA for MiST by Rok Krajnc (rok.krajnc@gmail.com)");
-      BootPrintEx("Original Minimig by Dennis van Weeren");
-      BootPrintEx("Updates by Jakub Bednarski, Tobias Gubener, Sascha Boing, A.M. Robinson & others");
-      BootPrintEx("MiST by Till Harbaum (till@harbaum.org)");
-      BootPrintEx("For updates & code see https://github.com/rkrajnc/minimig-mist");
-      BootPrintEx(" ");
-      if (!cd32_only()) WaitTimer(1000);
+      if (!minimig_cfg.silent_boot) {
+        char rtl_ver[45];
+
+        WaitTimer(100);
+        BootInit();
+        if (!cd32_only()) WaitTimer(500);
+        siprintf(rtl_ver, "**** MINIMIG-AGA%s v%d.%d.%d for MiST ****", minimig_ver_beta ? " BETA" : "", minimig_ver_major, minimig_ver_minor, minimig_ver_minion);
+        BootPrintEx(rtl_ver);
+        BootPrintEx(" ");
+        BootPrintEx("MINIMIG-AGA for MiST by Rok Krajnc (rok.krajnc@gmail.com)");
+        BootPrintEx("Original Minimig by Dennis van Weeren");
+        BootPrintEx("Updates by Jakub Bednarski, Tobias Gubener, Sascha Boing, A.M. Robinson & others");
+        BootPrintEx("MiST by Till Harbaum (till@harbaum.org)");
+        BootPrintEx("For updates & code see https://github.com/rkrajnc/minimig-mist");
+        BootPrintEx(" ");
+        if (!cd32_only()) WaitTimer(1000);
+      }
     }
 
     ChangeDirectoryName("/");
